@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our comprehensive range of medical services designed to meet all your healthcare needs.">
+    <title>Our Services - Medical Clinic</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+</head>
+<body class="page-services">
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo" style="text-decoration: none; color: inherit;">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content services-hero-content">
+                    <h1 class="hero-title">Our Medical Services</h1>
+                    <p class="hero-subtitle">
+                        Comprehensive healthcare services tailored to meet your medical needs with excellence and care.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section">
+            <div class="services-container">
+                {% if services %}
+                    <div class="services-grid">
+                        {% for service in services %}
+                            <article class="service-card">
+                                <div class="service-card-header">
+                                    <div class="service-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2">
+                                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                            <polyline points="22 4 12 14.01 9 11.01"/>
+                                        </svg>
+                                    </div>
+                                    <div class="service-price-container">
+                                        <div class="service-price">
+                                            ₱{{ service.price|floatformat:2 }}
+                                        </div>
+                                        <div class="service-price-label">
+                                            per visit
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h3 class="service-title">
+                                    {{ service.name }}
+                                </h3>
+                                
+                                {% if service.description %}
+                                    <p class="service-description">
+                                        {{ service.description }}
+                                    </p>
+                                {% endif %}
+                                
+                                <a href="{% url 'book_appointment' %}">
+                                    Book this service
+                                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M7.5 5L12.5 10L7.5 15"/>
+                                    </svg>
+                                </a>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="services-empty-state">
+                        <p>
+                            No services available at the moment. Please check back later.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="services-cta-section">
+            <div class="services-cta-container">
+                <h2 class="services-cta-title">
+                    Need a Specific Service?
+                </h2>
+                <p class="services-cta-text">
+                    Book an appointment and our team will help you find the right service for your needs.
+                </p>
+                <a href="{% url 'book_appointment' %}" class="btn-primary">
+                    Book Appointment Now
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

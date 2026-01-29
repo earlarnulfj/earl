@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History - Doctor Dashboard</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/patient_history.css' %}">
+</head>
+<body class="page-dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="{% url 'landing_page' %}" class="logo">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+            </div>
+            
+            <div class="header-right">
+                <div class="doctor-info">
+                    <span class="doctor-name">{{ doctor.email|default:"Doctor" }}</span>
+                    <span class="doctor-role">{{ doctor.specialization|default:"General Practice" }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <a href="{% url 'doctor_dashboard' %}" class="nav-tab">Dashboard</a>
+            <a href="{% url 'doctor_calendar' %}" class="nav-tab">Calendar</a>
+            <a href="{% url 'doctor_reports' %}" class="nav-tab">Reports</a>
+            <a href="{% url 'patient_history' %}" class="nav-tab active">Patient History</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <div class="patient-history-header">
+                <h1 class="page-title">Patient History</h1>
+                <p class="page-subtitle">View and search patient appointment history</p>
+            </div>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <form method="get" action="{% url 'patient_history' %}" class="search-form">
+                    <div class="search-input-group">
+                        <input 
+                            type="text" 
+                            name="search" 
+                            placeholder="Search by patient name, email, or phone..."
+                            value="{{ search_query|default:'' }}"
+                            class="search-input"
+                        >
+                        <button type="submit" class="btn-search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Patient List -->
+            {% if patients %}
+                <section class="patients-section">
+                    <div class="patients-grid">
+                        {% for patient in patients %}
+                            <div class="patient-card">
+                                <div class="patient-header">
+                                    <div class="patient-avatar">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </div>
+                                    <div class="patient-info-header">
+                                        <h3 class="patient-name">{{ patient.patient_name }}</h3>
+                                        <p class="patient-email">{{ patient.patient_email }}</p>
+                                    </div>
+                                </div>
+                                <div class="patient-stats">
+                                    <div class="stat-mini">
+                                        <span class="stat-value-mini">{{ patient.total_visits }}</span>
+                                        <span class="stat-label-mini">Total Visits</span>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <span class="stat-value-mini">{{ patient.last_visit|date:"M Y"|default:"Never" }}</span>
+                                        <span class="stat-label-mini">Last Visit</span>
+                                    </div>
+                                </div>
+                                <a href="{% url 'patient_detail' %}?email={{ patient.patient_email }}" class="btn-view-details">
+                                    View Full History
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% else %}
+                <div class="empty-state">
+                    <p>No patients found{% if search_query %} matching "{{ search_query }}"{% endif %}.</p>
+                </div>
+            {% endif %}
+
+            <!-- Patient Detail View (if viewing specific patient) -->
+            {% if patient_detail %}
+                <section class="patient-detail-section">
+                    <div class="detail-header">
+                        <h2 class="detail-title">Patient Details: {{ patient_detail.patient_name }}</h2>
+                        <a href="{% url 'patient_history' %}" class="btn-back">← Back to List</a>
+                    </div>
+
+                    <div class="patient-info-card">
+                        <h3>Contact Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span>{{ patient_detail.patient_name }}</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span>{{ patient_detail.patient_email }}</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone:</label>
+                                <span>{{ patient_detail.patient_phone }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-history-card">
+                        <h3>Appointment History</h3>
+                        {% if patient_detail.appointments %}
+                            <div class="history-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Purpose</th>
+                                            <th>Service</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for appointment in patient_detail.appointments %}
+                                            <tr>
+                                                <td>{{ appointment.date|date:"M d, Y" }}</td>
+                                                <td>{{ appointment.time|time:"H:i" }}</td>
+                                                <td>{{ appointment.purpose_of_visit|truncatewords:10 }}</td>
+                                                <td>{{ appointment.service_id.name|default:"N/A" }}</td>
+                                                <td>
+                                                    <span class="status-badge status-{{ appointment.status }}">
+                                                        {{ appointment.get_status_display }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="no-history">No appointment history available.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="patient-summary-card">
+                        <h3>Summary Statistics</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-label">Total Visits:</span>
+                                <span class="summary-value">{{ patient_detail.total_visits }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">First Visit:</span>
+                                <span class="summary-value">{{ patient_detail.first_visit|date:"M d, Y"|default:"N/A" }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Last Visit:</span>
+                                <span class="summary-value">{{ patient_detail.last_visit|date:"M d, Y"|default:"N/A" }}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Completed:</span>
+                                <span class="summary-value">{{ patient_detail.completed_count }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

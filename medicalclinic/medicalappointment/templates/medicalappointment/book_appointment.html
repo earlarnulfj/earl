@@ -1,0 +1,285 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your medical appointment online. Fast, secure, and easy booking system.">
+    <title>Book Appointment - Medical Clinic</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/book_appointment.css' %}">
+</head>
+<body class="page-booking">
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Book Your Appointment</h1>
+                    <p class="hero-subtitle">
+                        Fill out the form below to schedule your appointment. No account required.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Section -->
+        <section class="booking-section">
+            <div class="booking-container">
+                <div class="booking-form">
+                    <div class="form-note">
+                        <p><strong>Note:</strong> Please fill in all required fields marked with <span class="required">*</span>. You will receive a confirmation email after booking.</p>
+                    </div>
+
+                    <form method="post" action="{% url 'book_appointment' %}">
+                        {% csrf_token %}
+
+                        <!-- Patient Information Section -->
+                        <div class="form-section">
+                            <h2 class="form-section-title">Patient Information</h2>
+                            
+                            <div class="form-group">
+                                <label for="patient_name">
+                                    Full Name <span class="required">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="patient_name" 
+                                    name="patient_name" 
+                                    required 
+                                    placeholder="Enter your full name"
+                                    value="{{ form.patient_name.value|default:'' }}"
+                                >
+                                {% if form.patient_name.errors %}
+                                    <div class="help-text form-error">{{ form.patient_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="patient_email">
+                                        Email Address <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        id="patient_email" 
+                                        name="patient_email" 
+                                        required 
+                                        placeholder="your.email@example.com"
+                                        value="{{ form.patient_email.value|default:'' }}"
+                                    >
+                                    {% if form.patient_email.errors %}
+                                        <div class="help-text form-error">{{ form.patient_email.errors.0 }}</div>
+                                    {% endif %}
+                                    <div class="help-text">We'll send your confirmation to this email</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="patient_phone">
+                                        Phone Number <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="tel" 
+                                        id="patient_phone" 
+                                        name="patient_phone" 
+                                        required 
+                                        placeholder="+1 (234) 567-8900"
+                                        value="{{ form.patient_phone.value|default:'' }}"
+                                    >
+                                    {% if form.patient_phone.errors %}
+                                        <div class="help-text form-error">{{ form.patient_phone.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appointment Details Section -->
+                        <div class="form-section">
+                            <h2 class="form-section-title">Appointment Details</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="doctor">
+                                        Select Doctor <span class="required">*</span>
+                                    </label>
+                                    <select id="doctor" name="user_id" required>
+                                        <option value="">-- Choose a doctor --</option>
+                                        <!-- Doctors will be populated from database -->
+                                        {% for doctor in doctors %}
+                                            <option value="{{ doctor.user_id }}" {% if form.user_id.value == doctor.user_id %}selected{% endif %}>
+                                                {{ doctor.get_full_name|default:doctor.email }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if form.user_id.errors %}
+                                        <div class="help-text form-error">{{ form.user_id.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="service">
+                                        Service (Optional)
+                                    </label>
+                                    <select id="service" name="service_id">
+                                        <option value="">-- Select a service (optional) --</option>
+                                        <!-- Services will be populated from database -->
+                                        {% for service in services %}
+                                            <option value="{{ service.service_id }}" {% if form.service_id.value == service.service_id %}selected{% endif %}>
+                                                {{ service.name }} - ₱{{ service.price }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if form.service_id.errors %}
+                                        <div class="help-text form-error">{{ form.service_id.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appointment_date">
+                                        Appointment Date <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        id="appointment_date" 
+                                        name="date" 
+                                        required
+                                        min="{{ today|date:'Y-m-d' }}"
+                                        value="{{ form.date.value|default:'' }}"
+                                    >
+                                    {% if form.date.errors %}
+                                        <div class="help-text form-error">{{ form.date.errors.0 }}</div>
+                                    {% endif %}
+                                    <div class="help-text">Select a date from today onwards</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="appointment_time">
+                                        Appointment Time <span class="required">*</span>
+                                    </label>
+                                    <select 
+                                        id="appointment_time" 
+                                        name="time" 
+                                        required
+                                        class="form-select"
+                                    >
+                                        {% for value, label in form.time.field.choices %}
+                                            <option value="{{ value }}" {% if form.time.value == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    {% if form.time.errors %}
+                                        <div class="help-text form-error">{{ form.time.errors.0 }}</div>
+                                    {% endif %}
+                                    <div class="help-text">Available hours: 9:00 AM - 5:00 PM (30-minute intervals)</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="purpose_of_visit">
+                                    Purpose of Visit <span class="required">*</span>
+                                </label>
+                                <textarea 
+                                    id="purpose_of_visit" 
+                                    name="purpose_of_visit" 
+                                    required 
+                                    placeholder="Please describe the reason for your visit..."
+                                >{{ form.purpose_of_visit.value|default:'' }}</textarea>
+                                {% if form.purpose_of_visit.errors %}
+                                    <div class="help-text form-error">{{ form.purpose_of_visit.errors.0 }}</div>
+                                {% endif %}
+                                <div class="help-text">Provide details about your symptoms or reason for the appointment</div>
+                            </div>
+                        </div>
+
+                        <!-- Display form errors if any -->
+                        {% if form.non_field_errors %}
+                            <div class="form-error-box">
+                                {% for error in form.non_field_errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit">
+                            Book Appointment
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('appointment_date');
+            if (dateInput && !dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+
+            // Optional: Disable weekends (Saturday = 6, Sunday = 0)
+            // Uncomment if you want to disable weekends
+            /*
+            dateInput.addEventListener('change', function() {
+                const selectedDate = new Date(this.value);
+                const dayOfWeek = selectedDate.getDay();
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    alert('Please select a weekday (Monday-Friday)');
+                    this.value = '';
+                }
+            });
+            */
+        });
+    </script>
+</body>
+</html>

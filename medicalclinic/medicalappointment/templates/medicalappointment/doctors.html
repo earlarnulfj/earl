@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet our team of experienced and dedicated medical professionals committed to your health and well-being.">
+    <title>Our Doctors - Medical Clinic</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+</head>
+<body class="page-doctors">
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo" style="text-decoration: none; color: inherit;">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h1 class="hero-title">Meet Our Expert Doctors</h1>
+                    <p class="hero-subtitle">
+                        Our team of experienced medical professionals is dedicated to providing you with the highest quality healthcare.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section style="padding: var(--spacing-3xl) 0;">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                {% if doctors %}
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-xl);">
+                        {% for doctor in doctors %}
+                            <div class="feature-card" style="text-align: center;">
+                                <div style="width: 120px; height: 120px; background: var(--color-gray-200); border-radius: var(--radius-full); margin: 0 auto var(--spacing-lg); display: flex; align-items: center; justify-content: center;">
+                                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-600)" stroke-width="1.5">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </div>
+                                <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md);">
+                                    {{ doctor.get_full_name }}
+                                </h3>
+                                {% if doctor.email %}
+                                    <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">
+                                        <a href="mailto:{{ doctor.email }}" style="color: var(--color-primary); text-decoration: none;">{{ doctor.email }}</a>
+                                    </p>
+                                {% endif %}
+                                {% if doctor.phone_number %}
+                                    <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                                        {{ doctor.phone_number }}
+                                    </p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="text-align: center; padding: var(--spacing-3xl) 0;">
+                        <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary);">
+                            No doctors available at the moment. Please check back later.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="padding: var(--spacing-3xl) 0; background: var(--color-background-alt); text-align: center;">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                <h2 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-lg);">
+                    Book an Appointment with Our Doctors
+                </h2>
+                <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--spacing-xl);">
+                    Choose your preferred doctor and schedule your appointment today.
+                </p>
+                <a href="{% url 'book_appointment' %}" class="btn-primary">
+                    Book Appointment Now
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

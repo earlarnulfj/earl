@@ -1,0 +1,292 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Appointment booking confirmation">
+    <title>Booking Confirmation - Medical Clinic</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/book_appointment.css' %}">
+    <style>
+        .confirmation-section {
+            padding: var(--spacing-3xl) 0;
+            min-height: 60vh;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+        
+        .confirmation-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: var(--spacing-3xl);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--color-primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-xl);
+        }
+        
+        .success-icon svg {
+            stroke: var(--color-primary);
+            stroke-width: 2;
+        }
+        
+        .confirmation-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .confirmation-message {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .appointment-details {
+            background: var(--color-background-alt);
+            border-radius: 12px;
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+            text-align: left;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+        }
+        
+        .detail-value {
+            color: var(--color-text-secondary);
+            text-align: right;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 20px;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--color-white);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-card {
+                padding: var(--spacing-xl);
+            }
+            
+            .confirmation-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+            
+            .detail-value {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="page-booking">
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main role="main">
+        <section class="confirmation-section">
+            <div class="confirmation-container">
+                <div class="confirmation-card">
+                    <!-- Success Icon -->
+                    <div class="success-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    
+                    <!-- Title -->
+                    <h1 class="confirmation-title">Appointment Booked Successfully!</h1>
+                    
+                    <!-- Message -->
+                    <p class="confirmation-message">
+                        Thank you for booking with us. A confirmation email has been sent to <strong>{{ appointment.patient_email }}</strong>.
+                    </p>
+                    
+                    <!-- Appointment Details -->
+                    <div class="appointment-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Appointment ID:</span>
+                            <span class="detail-value">#{{ appointment.appointment_id }}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Patient Name:</span>
+                            <span class="detail-value">{{ appointment.patient_name }}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">{{ appointment.patient_email }}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Phone:</span>
+                            <span class="detail-value">{{ appointment.patient_phone }}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Date:</span>
+                            <span class="detail-value">{{ appointment.date|date:"F d, Y" }}</span>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Time:</span>
+                            <span class="detail-value">{{ appointment.time|time:"g:i A" }}</span>
+                        </div>
+                        
+                        {% if doctor %}
+                            <div class="detail-row">
+                                <span class="detail-label">Doctor:</span>
+                                <span class="detail-value">{{ doctor.get_full_name|default:doctor.email }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        {% if service %}
+                            <div class="detail-row">
+                                <span class="detail-label">Service:</span>
+                                <span class="detail-value">{{ service.name }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value">
+                                <span class="status-badge status-{{ appointment.status }}">
+                                    {{ appointment.get_status_display }}
+                                </span>
+                            </span>
+                        </div>
+                        
+                        {% if appointment.purpose_of_visit %}
+                            <div class="detail-row">
+                                <span class="detail-label">Purpose:</span>
+                                <span class="detail-value">{{ appointment.purpose_of_visit|truncatewords:20 }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="confirmation-actions">
+                        <a href="{% url 'landing_page' %}" class="btn-primary">
+                            Back to Home
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="{% url 'book_appointment' %}" class="btn-secondary">
+                            Book Another Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

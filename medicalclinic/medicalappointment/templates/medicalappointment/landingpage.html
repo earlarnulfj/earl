@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your medical appointment online. Fast, secure, and easy healthcare booking system.">
+    <title>Medical Clinic - Book Your Appointment</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+</head>
+<body>
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo" style="text-decoration: none; color: inherit;">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <main class="hero-section" role="main">
+        <div class="hero-container">
+            <!-- Left Side: Hero Content -->
+            <section class="hero-content" aria-label="Hero content">
+                <!-- Navigation Arrow (Left) -->
+                <button class="nav-arrow nav-arrow-left" aria-label="Previous slide">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                
+                <!-- Hero Title -->
+                <h1 class="hero-title">
+                    Secure your health<br>
+                    With precision.
+                </h1>
+                
+                <!-- Hero Subtitle -->
+                <p class="hero-subtitle">
+                    Join over a million people who choose our clinic for fast and secure healthcare services.
+                </p>
+                
+                <!-- Primary Call-to-Action Button -->
+                <a href="{% url 'book_appointment' %}" class="btn-primary">
+                    Book Appointment Now
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                
+                <!-- Statistics Section -->
+                <div class="stats" aria-label="Clinic statistics">
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Patients Served</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Expert Doctors</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Feature Cards -->
+            <section class="feature-cards" aria-label="Feature cards">
+                <!-- Card 1: Security Feature -->
+                <article class="feature-card card-secure">
+                    <div class="card-header">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <span class="card-badge">EXTRA SECURE</span>
+                    </div>
+                    <div class="card-graphic" aria-hidden="true"></div>
+                    <p class="card-description">
+                        Privacy and security keep your health data safe
+                    </p>
+                </article>
+
+                <!-- Card 2: Expert Doctors Feature -->
+                <article class="feature-card card-doctors">
+                    <div class="card-header">
+                        <h3 class="card-title">Expert Doctors</h3>
+                    </div>
+                    <p class="card-description">
+                        Experienced medical professionals at your service
+                    </p>
+                    <div class="card-graphic card-graphic-teal" aria-hidden="true"></div>
+                    <button class="nav-arrow nav-arrow-right" aria-label="Next slide">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </article>
+
+                <!-- Card 3: Quick Booking Feature -->
+                <article class="feature-card card-booking">
+                    <div class="card-header">
+                        <h3 class="card-title">Quick Booking</h3>
+                    </div>
+                    <div class="card-stat">
+                        <span class="card-stat-value">24/7</span>
+                        <span class="card-stat-change">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M6 2L10 6H7V10H5V6H2L6 2Z" fill="currentColor"/>
+                            </svg>
+                            Instant
+                        </span>
+                    </div>
+                    <div class="card-graphic card-graphic-light" aria-hidden="true"></div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

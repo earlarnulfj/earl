@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Doctor Dashboard</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'medicalappointment/reports.css' %}">
+</head>
+<body class="page-dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="{% url 'landing_page' %}" class="logo">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+            </div>
+            
+            <div class="header-right">
+                <div class="doctor-info">
+                    <span class="doctor-name">{{ doctor.email|default:"Doctor" }}</span>
+                    <span class="doctor-role">{{ doctor.specialization|default:"General Practice" }}</span>
+                </div>
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <a href="{% url 'doctor_dashboard' %}" class="nav-tab">Dashboard</a>
+            <a href="{% url 'doctor_calendar' %}" class="nav-tab">Calendar</a>
+            <a href="{% url 'doctor_reports' %}" class="nav-tab active">Reports</a>
+            <a href="{% url 'patient_history' %}" class="nav-tab">Patient History</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <div class="reports-header">
+                <h1 class="reports-title">Reports & Statistics</h1>
+                <p class="reports-subtitle">Comprehensive analytics for your practice</p>
+            </div>
+
+            <!-- Summary Statistics -->
+            <section class="report-section">
+                <h2 class="section-title">Summary Statistics</h2>
+                <div class="stats-grid-large">
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-value-large">{{ total_appointments }}</div>
+                            <div class="stat-label-large">Total Appointments</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-value-large">{{ completed_count }}</div>
+                            <div class="stat-label-large">Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-value-large">{{ cancelled_count }}</div>
+                            <div class="stat-label-large">Cancelled</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-large">
+                        <div class="stat-icon-large">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="stat-content-large">
+                            <div class="stat-value-large">{{ unique_patients }}</div>
+                            <div class="stat-label-large">Unique Patients</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Distribution -->
+            <section class="report-section">
+                <h2 class="section-title">Appointment Status Distribution</h2>
+                <div class="status-distribution">
+                    <div class="status-bar">
+                        <div class="status-bar-label">
+                            <span>Completed</span>
+                            <span>{{ status_counts.completed }} ({{ status_percentages.completed }}%)</span>
+                        </div>
+                        <div class="status-bar-track">
+                            <div class="status-bar-fill status-completed" style="width: {{ status_percentages.completed }}%"></div>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-bar-label">
+                            <span>Confirmed</span>
+                            <span>{{ status_counts.confirmed }} ({{ status_percentages.confirmed }}%)</span>
+                        </div>
+                        <div class="status-bar-track">
+                            <div class="status-bar-fill status-confirmed" style="width: {{ status_percentages.confirmed }}%"></div>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-bar-label">
+                            <span>Pending</span>
+                            <span>{{ status_counts.pending }} ({{ status_percentages.pending }}%)</span>
+                        </div>
+                        <div class="status-bar-track">
+                            <div class="status-bar-fill status-pending" style="width: {{ status_percentages.pending }}%"></div>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-bar-label">
+                            <span>Cancelled</span>
+                            <span>{{ status_counts.cancelled }} ({{ status_percentages.cancelled }}%)</span>
+                        </div>
+                        <div class="status-bar-track">
+                            <div class="status-bar-fill status-cancelled" style="width: {{ status_percentages.cancelled }}%"></div>
+                        </div>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-bar-label">
+                            <span>No Show</span>
+                            <span>{{ status_counts.no_show }} ({{ status_percentages.no_show }}%)</span>
+                        </div>
+                        <div class="status-bar-track">
+                            <div class="status-bar-fill status-no_show" style="width: {{ status_percentages.no_show }}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Monthly Statistics -->
+            <section class="report-section">
+                <h2 class="section-title">Monthly Statistics</h2>
+                <div class="monthly-stats-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>Total Appointments</th>
+                                <th>Completed</th>
+                                <th>Cancelled</th>
+                                <th>No Shows</th>
+                                <th>Completion Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for month_stat in monthly_stats %}
+                                <tr>
+                                    <td>{{ month_stat.month|date:"F Y" }}</td>
+                                    <td>{{ month_stat.total }}</td>
+                                    <td>{{ month_stat.completed }}</td>
+                                    <td>{{ month_stat.cancelled }}</td>
+                                    <td>{{ month_stat.no_show }}</td>
+                                    <td>{{ month_stat.completion_rate }}%</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="empty-cell">No data available</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Busiest Days -->
+            <section class="report-section">
+                <h2 class="section-title">Busiest Days of the Week</h2>
+                <div class="day-stats">
+                    {% for day_stat in day_stats %}
+                        <div class="day-stat-item">
+                            <div class="day-name">{{ day_stat.day_name }}</div>
+                            <div class="day-count">{{ day_stat.count }} appointments</div>
+                            <div class="day-bar">
+                                <div class="day-bar-fill" style="width: {{ day_stat.percentage }}%"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- Peak Hours -->
+            <section class="report-section">
+                <h2 class="section-title">Peak Hours</h2>
+                <div class="hour-stats">
+                    {% for hour_stat in hour_stats %}
+                        <div class="hour-stat-item">
+                            <div class="hour-label">{{ hour_stat.hour }}:00</div>
+                            <div class="hour-bar">
+                                <div class="hour-bar-fill" style="width: {{ hour_stat.percentage }}%"></div>
+                            </div>
+                            <div class="hour-count">{{ hour_stat.count }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about our medical clinic, our mission, values, and commitment to providing excellent healthcare services.">
+    <title>About Us - Medical Clinic</title>
+    <link rel="stylesheet" href="{% static 'medicalappointment/landingpage.css' %}">
+</head>
+<body class="page-about">
+    <!-- ============================================
+         HEADER / NAVIGATION
+         ============================================ -->
+    <header class="header" role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-container">
+                <!-- Logo -->
+                <a href="{% url 'landing_page' %}" class="logo" style="text-decoration: none; color: inherit;">
+                    <div class="logo-icon" aria-hidden="true">
+                        <div class="logo-dot"></div>
+                    </div>
+                    <span class="logo-text">Medical Clinic</span>
+                </a>
+                
+                <!-- Navigation Links -->
+                <ul class="nav-links">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="{% url 'book_appointment' %}" class="btn-signup">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT
+         ============================================ -->
+    <main role="main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <h1 class="hero-title">About Our Medical Clinic</h1>
+                    <p class="hero-subtitle">
+                        Dedicated to providing exceptional healthcare services with compassion, expertise, and innovation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section style="padding: var(--spacing-3xl) 0; background: var(--color-background-alt);">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h2 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-lg); text-align: center;">
+                        Our Mission
+                    </h2>
+                    <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); line-height: var(--line-height-relaxed); text-align: center;">
+                        To provide accessible, high-quality healthcare services that prioritize patient well-being, 
+                        comfort, and satisfaction. We are committed to delivering personalized medical care with 
+                        the latest medical technologies and a team of experienced healthcare professionals.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section style="padding: var(--spacing-3xl) 0;">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                <h2 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-2xl); text-align: center;">
+                    Our Values
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-xl);">
+                    <div style="padding: var(--spacing-xl); background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md); color: var(--color-primary);">
+                            Compassion
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            We treat every patient with empathy, respect, and understanding, ensuring a comfortable and caring experience.
+                        </p>
+                    </div>
+                    <div style="padding: var(--spacing-xl); background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md); color: var(--color-primary);">
+                            Excellence
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            We maintain the highest standards of medical care through continuous learning and professional development.
+                        </p>
+                    </div>
+                    <div style="padding: var(--spacing-xl); background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md); color: var(--color-primary);">
+                            Innovation
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            We embrace modern medical technologies and practices to provide the best possible care outcomes.
+                        </p>
+                    </div>
+                    <div style="padding: var(--spacing-xl); background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md); color: var(--color-primary);">
+                            Integrity
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            We operate with honesty, transparency, and ethical practices in all our interactions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section style="padding: var(--spacing-3xl) 0; background: var(--color-background-alt);">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                <h2 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-2xl); text-align: center;">
+                    Why Choose Us
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-xl);">
+                    <div>
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md);">
+                            Experienced Team
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            Our medical professionals have years of experience and are committed to staying updated with the latest medical advancements.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md);">
+                            Patient-Centered Care
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            Every treatment plan is tailored to individual patient needs, ensuring personalized and effective care.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md);">
+                            Modern Facilities
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            Our clinic is equipped with state-of-the-art medical equipment and technology for accurate diagnosis and treatment.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: var(--font-size-xl); font-weight: var(--font-weight-semibold); margin-bottom: var(--spacing-md);">
+                            Easy Booking
+                        </h3>
+                        <p style="color: var(--color-text-secondary);">
+                            Book your appointment online anytime, anywhere. No account required - simple and convenient.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="padding: var(--spacing-3xl) 0; text-align: center;">
+            <div style="max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding);">
+                <h2 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-lg);">
+                    Ready to Book Your Appointment?
+                </h2>
+                <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); margin-bottom: var(--spacing-xl);">
+                    Experience quality healthcare with our expert medical team.
+                </p>
+                <a href="{% url 'book_appointment' %}" class="btn-primary">
+                    Book Appointment Now
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-container">
+            <p>&copy; 2024 Medical Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
